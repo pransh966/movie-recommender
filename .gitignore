@@ -1,0 +1,40 @@
+# Python / Streamlit
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+.env/
+*.env
+
+# Large binary/ML files (do NOT commit these to git)
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.faiss
+*.index
+*.bin
+*.h5
+*.pth
+*.pt
+model/
+models/
+data/raw/
+data/processed/
+*.parquet
+*.feather
+
+# Streamlit & local files
+.streamlit/
+*.log
+.DS_Store
+Thumbs.db
+
+# PyCharm / JetBrains
+.idea/
+*.iml
