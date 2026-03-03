@@ -33,11 +33,17 @@ https://movie-recommender-c8ejydn9m4lct7xg4m4tn3.streamlit.app/
 
 ## Tech Stack
 
-- **Python** for core programming.  
-- **Pandas** and **NumPy** for data handling.  
-- **FAISS** for fast similarity search.  
-- **Pickle** for saving processed data.  
-- **Streamlit** for building the user interface.  
+- **Python** – main programming language used for development  
+- **Pandas** – for data manipulation and preprocessing  
+- **NumPy** – for numerical operations and handling arrays  
+- **Scikit-learn** – for machine learning preprocessing and model utilities  
+- **FAISS** – for fast similarity search and nearest neighbor retrieval  
+- **Pickle** – for saving and loading processed data and models  
+- **NumPy `.npy` files** – for storing movie embeddings  
+- **Streamlit** – for building an interactive user interface  
+- **Deep Learning Models / Embeddings** – to generate vector representations of movies  
+- **Git & GitHub** – version control and code repository  
+- **Streamlit Cloud** – for deployment and hosting the web app  
 
 ---
 
