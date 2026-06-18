@@ -1,63 +1,99 @@
- Movie Recommendation System
+# Movie Recommendation System
 
-A content-based movie recommendation engine built over a dataset of 50,000+ movies, using sentence embeddings and FAISS for fast nearest-neighbor retrieval. Deployed as an interactive Streamlit web app.
+A content-based movie recommendation system built using Python and FAISS for efficient similarity search. The application recommends movies based on semantic similarity and provides an interactive user interface using Streamlit.
 
-🔗 Live Demo
+## Overview
 
+This project leverages embedding-based similarity search to generate personalized movie recommendations from a dataset of over 50,000 movies. FAISS is used for fast nearest-neighbor retrieval, enabling real-time recommendations.
 
-How It Works
+## Features
 
-Each movie is converted into a dense vector embedding that captures its genre, plot, cast, and metadata. When you select a movie, FAISS searches the embedding space to return the most similar titles — in milliseconds, even across 50K+ entries.
+* Content-based movie recommendation
+* Similarity search using FAISS
+* Real-time recommendations
+* Interactive Streamlit interface
+* Efficient retrieval over 50,000+ movies
+* Modular preprocessing pipeline
 
+## Tech Stack
 
-Movie data is loaded and preprocessed (handling nulls, normalizing text fields).
-A sentence embedding model generates a fixed-size vector per movie from combined text features.
-Embeddings are indexed with FAISS for efficient approximate nearest-neighbor search.
-At query time, the input movie's embedding is used to retrieve the top-N closest matches.
+* Python
+* Pandas
+* NumPy
+* Scikit-Learn
+* FAISS
+* Streamlit
 
+## Project Structure
 
-
-Features
-
-
-Recommendations based on semantic similarity, not just genre tags
-Sub-second search across 50,000+ movies using FAISS indexing
-Modular preprocessing pipeline — easy to swap datasets or embedding models
-Interactive UI built with Streamlit
-
-
-
-Tech Stack
-
-LayerTechnologyLanguagePythonEmbeddingsSentence Transformers (all-MiniLM-L6-v2)Similarity SearchFAISSData ProcessingPandas · NumPyUIStreamlitDeploymentStreamlit Cloud
-
-
-Project Structure
-
-movie-recommender/
-├── app.py                  # Streamlit UI and recommendation logic
-├── movie_embeddings.npy    # Precomputed movie embeddings
-├── movie_faiss.index       # FAISS index file
-├── movies_df.pkl           # Processed movie dataframe
-├── title.pkl               # Movie title lookup
+```text
+movie-recommendation-system/
+│
+├── app.py
+├── movie_embeddings.npy
+├── movie_faiss.index
+├── movies_df.pkl
 ├── requirements.txt
-└── README.md
+├── README.md
+└── assets/
+```
 
+## Dataset
 
-Getting Started
+The recommendation engine is built on a movie dataset containing more than 50,000 movies. Metadata and text features are processed to generate vector embeddings used for similarity search.
 
-bashgit clone https://github.com/pransh966/movie-recommender.git
-cd movie-recommender
+## Methodology
+
+1. Data preprocessing and feature engineering.
+2. Generation of movie embeddings.
+3. Construction of a FAISS index for efficient nearest-neighbor retrieval.
+4. Recommendation generation based on embedding similarity.
+5. Interactive visualization through Streamlit.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/pransh966/movie-recommendation-system.git
+cd movie-recommendation-system
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
 streamlit run app.py
+```
 
+## Future Improvements
 
-Future Improvements
+* Hybrid recommendation system
+* User-based collaborative filtering
+* Deep learning-based embeddings
+* Movie poster integration using TMDB API
+* User ratings and watchlist functionality
+* Docker deployment
 
+## Author
 
-Add movie posters via TMDB API
-Hybrid recommendations combining content similarity + user ratings
-User login to save watch history and preferences
-Re-rank results using a lightweight neural reranker
+Pranshul Khokhar
 
-
+GitHub: https://github.com/pransh966
