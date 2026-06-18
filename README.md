@@ -1,63 +1,63 @@
-# Movie Recommendation System
+ Movie Recommendation System
 
-This project is a movie recommendation app that suggests films similar to the one you select.
+A content-based movie recommendation engine built over a dataset of 50,000+ movies, using sentence embeddings and FAISS for fast nearest-neighbor retrieval. Deployed as an interactive Streamlit web app.
 
-It uses **machine learning and deep learning techniques** to create numerical representations of each movie, called **embeddings**, which capture the content and characteristics of a movie.
+🔗 Live Demo
 
-To quickly find similar movies, the system uses **FAISS**, a library optimized for fast similarity search on large datasets.
 
-The app provides an easy-to-use interface, allowing users to discover new movies efficiently.
+How It Works
 
-You can try the live demo here:  
-https://movie-recommender-c8ejydn9m4lct7xg4m4tn3.streamlit.app/
+Each movie is converted into a dense vector embedding that captures its genre, plot, cast, and metadata. When you select a movie, FAISS searches the embedding space to return the most similar titles — in milliseconds, even across 50K+ entries.
 
----
 
-## Features
+Movie data is loaded and preprocessed (handling nulls, normalizing text fields).
+A sentence embedding model generates a fixed-size vector per movie from combined text features.
+Embeddings are indexed with FAISS for efficient approximate nearest-neighbor search.
+At query time, the input movie's embedding is used to retrieve the top-N closest matches.
 
-- Suggests movies based on the one you choose.  
-- Uses **embeddings** to understand movie similarities.  
-- Fast search and recommendations using **FAISS**.  
-- Simple and interactive interface for easy use.  
 
----
 
-## How It Works
+Features
 
-1. Movie data is collected and organized into a dataset.  
-2. Each movie is converted into an **embedding** that represents its features.  
-3. **FAISS** is used to search these embeddings quickly to find similar movies.  
-4. When a user selects a movie, the system shows a list of recommendations based on similarity.  
 
----
+Recommendations based on semantic similarity, not just genre tags
+Sub-second search across 50,000+ movies using FAISS indexing
+Modular preprocessing pipeline — easy to swap datasets or embedding models
+Interactive UI built with Streamlit
 
-## Tech Stack
 
-- **Python** – main programming language used for development  
-- **Pandas** – for data manipulation and preprocessing  
-- **NumPy** – for numerical operations and handling arrays  
-- **Scikit-learn** – for machine learning preprocessing and model utilities  
-- **FAISS** – for fast similarity search and nearest neighbor retrieval  
-- **Pickle** – for saving and loading processed data and models  
-- **NumPy `.npy` files** – for storing movie embeddings  
-- **Streamlit** – for building an interactive user interface  
-- **Deep Learning Models / Embeddings** – to generate vector representations of movies  
-- **Git & GitHub** – version control and code repository  
-- **Streamlit Cloud** – for deployment and hosting the web app  
 
----
+Tech Stack
 
-## Future Improvements
+LayerTechnologyLanguagePythonEmbeddingsSentence Transformers (all-MiniLM-L6-v2)Similarity SearchFAISSData ProcessingPandas · NumPyUIStreamlitDeploymentStreamlit Cloud
 
-- Add movie posters and summaries for a better user experience.  
-- Implement a user login system to save preferences.  
-- Combine content‑based recommendations with user ratings for personalization.  
-- Optimize embeddings using deep learning for more accurate recommendations.  
 
----
+Project Structure
 
-## Author
+movie-recommender/
+├── app.py                  # Streamlit UI and recommendation logic
+├── movie_embeddings.npy    # Precomputed movie embeddings
+├── movie_faiss.index       # FAISS index file
+├── movies_df.pkl           # Processed movie dataframe
+├── title.pkl               # Movie title lookup
+├── requirements.txt
+└── README.md
 
-**Pranshul Khokhar**  
-B.Tech AIML Student  
-Machine Learning and SWE Enthusiast
+
+Getting Started
+
+bashgit clone https://github.com/pransh966/movie-recommender.git
+cd movie-recommender
+pip install -r requirements.txt
+streamlit run app.py
+
+
+Future Improvements
+
+
+Add movie posters via TMDB API
+Hybrid recommendations combining content similarity + user ratings
+User login to save watch history and preferences
+Re-rank results using a lightweight neural reranker
+
+
